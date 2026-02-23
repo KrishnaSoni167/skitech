@@ -1,5 +1,4 @@
-import { Search, Filter, AlertTriangle, ArrowUpRight, ArrowDownRight, MoreHorizontal } from "lucide-react";
-
+import { Search, Filter, AlertTriangle, ArrowUpRight, ArrowDownRight, MoreHorizontal, Package } from "lucide-react";
 
 const inventory = [
   { item: "Bed Linens (King)", category: "Housekeeping", stock: 12, min: 25, department: "Operations", lastMovement: "Out: 8 units", date: "Feb 20" },
@@ -16,25 +15,52 @@ const inventory = [
 
 export default function SuppliesPage() {
   const lowStock = inventory.filter((i) => i.stock < i.min);
+  const totalItems = inventory.reduce((acc, i) => acc + i.stock, 0);
 
   return (
     <>
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Supplies & Stock
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight">Supplies & Stock</h1>
           <p className="mt-1 text-sm text-muted">
             {inventory.length} items tracked &middot; {lowStock.length} below minimum.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="rounded-md border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:bg-accent-light transition-colors">
+          <button className="rounded-md border border-border bg-white px-4 py-2 text-sm font-medium shadow-sm text-foreground hover:bg-accent-light transition-colors">
             Stock In
           </button>
-          <button className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90 transition-colors">
+          <button className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-accent/90 transition-colors">
             Stock Out
           </button>
+        </div>
+      </div>
+
+      {/* Summary cards */}
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <div className="card p-5">
+          <div className="flex items-center gap-2">
+            <Package className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Total Units</p>
+          </div>
+          <p className="mt-2 text-2xl font-bold">{totalItems}</p>
+          <p className="mt-1 text-xs text-muted">across {inventory.length} items</p>
+        </div>
+        <div className="card border-warning/20 p-5">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 text-warning" strokeWidth={1.5} />
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Low Stock</p>
+          </div>
+          <p className="mt-2 text-2xl font-bold text-warning">{lowStock.length}</p>
+          <p className="mt-1 text-xs text-muted">items below minimum</p>
+        </div>
+        <div className="card p-5">
+          <div className="flex items-center gap-2">
+            <ArrowDownRight className="h-4 w-4 text-success" strokeWidth={1.5} />
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Last Restock</p>
+          </div>
+          <p className="mt-2 text-2xl font-bold">Feb 19</p>
+          <p className="mt-1 text-xs text-muted">Pillow Cases — 100 units</p>
         </div>
       </div>
 
@@ -45,17 +71,17 @@ export default function SuppliesPage() {
           <input
             type="text"
             placeholder="Search inventory..."
-            className="w-full rounded-md border border-border bg-white py-2 pl-9 pr-4 text-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
+            className="w-full rounded-md border border-border bg-white py-2 pl-9 pr-4 text-sm shadow-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
           />
         </div>
-        <button className="flex items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm text-muted hover:text-foreground transition-colors">
+        <button className="flex items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm shadow-sm text-muted hover:text-foreground transition-colors">
           <Filter className="h-4 w-4" strokeWidth={1.5} />
           Filter
         </button>
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-lg border border-border bg-white">
+      <div className="card overflow-hidden">
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-accent-light/50">

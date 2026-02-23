@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Download, CalendarDays, TrendingUp, DollarSign, Users, BarChart3 } from "lucide-react";
 
 const dailyRevenue = [
@@ -19,10 +20,10 @@ const monthlyData = [
 ];
 
 const employeeRevenue = [
-  { name: "Sarah Mitchell", revenue: "$28,420", shifts: 22, avg: "$1,292" },
-  { name: "David Kim", revenue: "$24,880", shifts: 20, avg: "$1,244" },
-  { name: "Tom Wilson", revenue: "$18,340", shifts: 18, avg: "$1,019" },
-  { name: "Rachel Green", revenue: "$15,620", shifts: 16, avg: "$976" },
+  { name: "Sarah Mitchell", revenue: "$28,420", shifts: 22, avg: "$1,292", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" },
+  { name: "David Kim", revenue: "$24,880", shifts: 20, avg: "$1,244", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&q=80" },
+  { name: "Tom Wilson", revenue: "$18,340", shifts: 18, avg: "$1,019", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80" },
+  { name: "Rachel Green", revenue: "$15,620", shifts: 16, avg: "$976", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&q=80" },
 ];
 
 export default function ReportsPage() {
@@ -31,16 +32,14 @@ export default function ReportsPage() {
       <div className="mb-8 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Reports</h1>
-          <p className="mt-1 text-sm text-muted">
-            Revenue, KRA compliance, and performance summaries.
-          </p>
+          <p className="mt-1 text-sm text-muted">Revenue, KRA compliance, and performance summaries.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 rounded-md border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:bg-accent-light transition-colors">
+          <button className="flex items-center gap-2 rounded-md border border-border bg-white px-4 py-2 text-sm font-medium shadow-sm text-foreground hover:bg-accent-light transition-colors">
             <CalendarDays className="h-4 w-4" strokeWidth={1.5} />
             Date Range
           </button>
-          <button className="flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90 transition-colors">
+          <button className="flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-accent/90 transition-colors">
             <Download className="h-4 w-4" strokeWidth={1.5} />
             Export
           </button>
@@ -49,47 +48,55 @@ export default function ReportsPage() {
 
       {/* Summary Cards */}
       <div className="mb-6 grid gap-4 sm:grid-cols-4">
-        <div className="rounded-lg border border-border bg-white p-5">
+        <div className="card p-5">
           <div className="flex items-center gap-2">
-            <DollarSign className="h-4 w-4 text-muted" strokeWidth={1.5} />
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Today</p>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-light">
+              <DollarSign className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold">$12,480</p>
+          <p className="mt-3 text-2xl font-bold">$12,480</p>
+          <p className="text-xs font-medium text-muted">Today&apos;s Revenue</p>
           <p className="mt-1 flex items-center gap-1 text-xs text-success">
             <TrendingUp className="h-3 w-3" /> +12.3% vs yesterday
           </p>
         </div>
-        <div className="rounded-lg border border-border bg-white p-5">
+        <div className="card p-5">
           <div className="flex items-center gap-2">
-            <DollarSign className="h-4 w-4 text-muted" strokeWidth={1.5} />
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">This Week</p>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-light">
+              <DollarSign className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold">$68,320</p>
+          <p className="mt-3 text-2xl font-bold">$68,320</p>
+          <p className="text-xs font-medium text-muted">This Week</p>
           <p className="mt-1 flex items-center gap-1 text-xs text-success">
             <TrendingUp className="h-3 w-3" /> +9.5% vs last week
           </p>
         </div>
-        <div className="rounded-lg border border-border bg-white p-5">
+        <div className="card p-5">
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-muted" strokeWidth={1.5} />
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">KRA Compliance</p>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-light">
+              <BarChart3 className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold">89%</p>
+          <p className="mt-3 text-2xl font-bold">89%</p>
+          <p className="text-xs font-medium text-muted">KRA Compliance</p>
           <p className="mt-1 text-xs text-muted">Monthly average</p>
         </div>
-        <div className="rounded-lg border border-border bg-white p-5">
+        <div className="card p-5">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-muted" strokeWidth={1.5} />
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Occupancy</p>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-light">
+              <Users className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-bold">82%</p>
+          <p className="mt-3 text-2xl font-bold">82%</p>
+          <p className="text-xs font-medium text-muted">Occupancy</p>
           <p className="mt-1 text-xs text-muted">Current week avg</p>
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* Daily Shift Revenue */}
-        <div className="rounded-lg border border-border bg-white">
+        <div className="card overflow-hidden">
           <div className="border-b border-border px-5 py-4">
             <h2 className="text-sm font-semibold">Daily Shift Revenue</h2>
             <p className="text-xs text-muted">Today&apos;s breakdown by shift</p>
@@ -101,14 +108,14 @@ export default function ReportsPage() {
                   <p className="text-sm font-medium">{r.shift}</p>
                   <p className="text-xs text-muted">{r.emp} &middot; {r.rooms} rooms</p>
                 </div>
-                <p className="text-sm font-semibold">{r.revenue}</p>
+                <p className="text-sm font-bold">{r.revenue}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Employee Revenue */}
-        <div className="rounded-lg border border-border bg-white">
+        <div className="card overflow-hidden">
           <div className="border-b border-border px-5 py-4">
             <h2 className="text-sm font-semibold">Employee Revenue Contribution</h2>
             <p className="text-xs text-muted">This month</p>
@@ -117,22 +124,22 @@ export default function ReportsPage() {
             {employeeRevenue.map((e) => (
               <div key={e.name} className="flex items-center justify-between px-5 py-3.5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-light text-xs font-semibold text-accent">
-                    {e.name.split(" ").map((n) => n[0]).join("")}
+                  <div className="relative h-8 w-8 overflow-hidden rounded-full">
+                    <Image src={e.img} alt={e.name} fill className="object-cover" sizes="32px" />
                   </div>
                   <div>
                     <p className="text-sm font-medium">{e.name}</p>
                     <p className="text-xs text-muted">{e.shifts} shifts &middot; {e.avg}/shift</p>
                   </div>
                 </div>
-                <p className="text-sm font-semibold">{e.revenue}</p>
+                <p className="text-sm font-bold">{e.revenue}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Weekly Revenue */}
-        <div className="rounded-lg border border-border bg-white">
+        <div className="card overflow-hidden">
           <div className="border-b border-border px-5 py-4">
             <h2 className="text-sm font-semibold">Weekly Revenue</h2>
           </div>
@@ -144,7 +151,7 @@ export default function ReportsPage() {
                   <p className="text-xs text-muted">Occupancy: {w.occupancy}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-semibold">{w.revenue}</p>
+                  <p className="text-sm font-bold">{w.revenue}</p>
                   <p className="text-xs text-success">{w.change}</p>
                 </div>
               </div>
@@ -153,7 +160,7 @@ export default function ReportsPage() {
         </div>
 
         {/* Monthly Overview */}
-        <div className="rounded-lg border border-border bg-white">
+        <div className="card overflow-hidden">
           <div className="border-b border-border px-5 py-4">
             <h2 className="text-sm font-semibold">Monthly Overview</h2>
           </div>
@@ -168,7 +175,7 @@ export default function ReportsPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {monthlyData.map((m) => (
-                <tr key={m.month}>
+                <tr key={m.month} className="hover:bg-accent-light/30 transition-colors">
                   <td className="px-5 py-3 text-sm">{m.month}</td>
                   <td className="px-5 py-3 text-right text-sm font-semibold">{m.revenue}</td>
                   <td className="px-5 py-3 text-right text-sm">{m.kra}</td>

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const stats = [
@@ -47,31 +48,11 @@ const stats = [
 ];
 
 const recentKRAs = [
-  {
-    task: "Shift changeover — Front Desk",
-    status: "completed",
-    time: "08:00 AM",
-  },
-  {
-    task: "Guest check-in verification",
-    status: "completed",
-    time: "09:15 AM",
-  },
-  {
-    task: "Room availability audit",
-    status: "in_progress",
-    time: "10:30 AM",
-  },
-  {
-    task: "Maintenance task log — Floor 3",
-    status: "pending",
-    time: "11:00 AM",
-  },
-  {
-    task: "Cash deposit recording",
-    status: "pending",
-    time: "02:00 PM",
-  },
+  { task: "Shift changeover — Front Desk", status: "completed", time: "08:00 AM" },
+  { task: "Guest check-in verification", status: "completed", time: "09:15 AM" },
+  { task: "Room availability audit", status: "in_progress", time: "10:30 AM" },
+  { task: "Maintenance task log — Floor 3", status: "pending", time: "11:00 AM" },
+  { task: "Cash deposit recording", status: "pending", time: "02:00 PM" },
 ];
 
 const revenue = [
@@ -79,6 +60,30 @@ const revenue = [
   { label: "This Week", value: "$68,320" },
   { label: "This Month", value: "$284,150" },
   { label: "Occupancy", value: "78%" },
+];
+
+const properties = [
+  {
+    name: "Grand Horizon Hotel",
+    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=200&fit=crop&q=80",
+    occupancy: 82,
+    rooms: 142,
+    revenue: "$8,420",
+  },
+  {
+    name: "Skyline Suites",
+    img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&h=200&fit=crop&q=80",
+    occupancy: 74,
+    rooms: 68,
+    revenue: "$2,860",
+  },
+  {
+    name: "The Amiras Residence",
+    img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&h=200&fit=crop&q=80",
+    occupancy: 91,
+    rooms: 95,
+    revenue: "$4,200",
+  },
 ];
 
 const statusIcon = {
@@ -103,22 +108,20 @@ export default function DashboardOverview() {
           <Link
             key={s.label}
             href={s.href}
-            className="group rounded-lg border border-border bg-white p-5 transition-colors hover:border-accent/30"
+            className="card group p-5"
           >
             <div className="flex items-center justify-between">
-              <s.icon className="h-4 w-4 text-muted" strokeWidth={1.5} />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-light">
+                <s.icon className="h-4 w-4 text-accent" strokeWidth={1.5} />
+              </div>
               <ArrowRight className="h-3 w-3 text-muted opacity-0 transition-opacity group-hover:opacity-100" />
             </div>
             <p className="mt-3 text-2xl font-bold">{s.value}</p>
             <p className="text-sm font-medium text-muted">{s.label}</p>
             {s.change && (
               <p className="mt-2 flex items-center gap-1 text-xs text-muted">
-                {s.trend === "up" && (
-                  <TrendingUp className="h-3 w-3 text-success" />
-                )}
-                {s.trend === "down" && (
-                  <TrendingDown className="h-3 w-3 text-danger" />
-                )}
+                {s.trend === "up" && <TrendingUp className="h-3 w-3 text-success" />}
+                {s.trend === "down" && <TrendingDown className="h-3 w-3 text-danger" />}
                 {s.change}
               </p>
             )}
@@ -126,9 +129,51 @@ export default function DashboardOverview() {
         ))}
       </div>
 
+      {/* Properties Quick View */}
+      <div className="mt-8">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Properties</h2>
+          <Link href="/dashboard/properties" className="text-xs font-medium text-accent hover:underline">
+            View all
+          </Link>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {properties.map((p) => (
+            <div key={p.name} className="card overflow-hidden">
+              <div className="relative h-32">
+                <Image
+                  src={p.img}
+                  alt={p.name}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="absolute bottom-3 left-4">
+                  <p className="text-sm font-semibold text-white">{p.name}</p>
+                </div>
+                <div className="absolute top-3 right-3 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold backdrop-blur-sm">
+                  {p.occupancy}% occ.
+                </div>
+              </div>
+              <div className="flex items-center justify-between p-4">
+                <div>
+                  <p className="text-xs text-muted">Rooms</p>
+                  <p className="text-sm font-semibold">{p.rooms}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs text-muted">Today&apos;s Revenue</p>
+                  <p className="text-sm font-semibold text-accent">{p.revenue}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="mt-8 grid gap-6 lg:grid-cols-5">
         {/* Revenue Summary */}
-        <div className="rounded-lg border border-border bg-white p-6 lg:col-span-2">
+        <div className="card p-6 lg:col-span-2">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
             Revenue Summary
           </h2>
@@ -140,17 +185,19 @@ export default function DashboardOverview() {
               </div>
             ))}
           </div>
-          <Link
-            href="/dashboard/reports"
-            className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
-          >
-            View full reports
-            <ArrowRight className="h-3 w-3" />
-          </Link>
+          <div className="mt-5 border-t border-border pt-4">
+            <Link
+              href="/dashboard/reports"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+            >
+              View full reports
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
 
         {/* Today's KRAs */}
-        <div className="rounded-lg border border-border bg-white p-6 lg:col-span-3">
+        <div className="card p-6 lg:col-span-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
               Today&apos;s KRAs
@@ -171,23 +218,25 @@ export default function DashboardOverview() {
               </div>
             ))}
           </div>
-          <Link
-            href="/dashboard/kras"
-            className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
-          >
-            Manage KRAs
-            <ArrowRight className="h-3 w-3" />
-          </Link>
+          <div className="mt-5 border-t border-border pt-4">
+            <Link
+              href="/dashboard/kras"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+            >
+              Manage KRAs
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </div>
 
       {/* Low Stock Alerts */}
-      <div className="mt-6 rounded-lg border border-warning/30 bg-warning/5 p-5">
+      <div className="card mt-6 border-warning/20 bg-warning/[0.02] p-5">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
           <AlertCircle className="h-4 w-4 text-warning" strokeWidth={1.5} />
           Low Stock Alerts
         </h3>
-        <div className="mt-3 flex flex-wrap gap-3">
+        <div className="mt-3 flex flex-wrap gap-2">
           {[
             "Bed Linens (12 remaining)",
             "Bathroom Amenity Kits (8 remaining)",
@@ -197,7 +246,7 @@ export default function DashboardOverview() {
           ].map((item) => (
             <span
               key={item}
-              className="rounded-md border border-warning/20 bg-white px-3 py-1.5 text-xs"
+              className="rounded-md border border-warning/20 bg-white px-3 py-1.5 text-xs shadow-sm"
             >
               {item}
             </span>

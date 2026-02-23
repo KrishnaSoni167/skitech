@@ -1,14 +1,15 @@
-import { Search, Filter, MoreHorizontal, Mail, Phone } from "lucide-react";
+import Image from "next/image";
+import { Search, Filter, MoreHorizontal, Mail } from "lucide-react";
 
 const employees = [
-  { name: "Sarah Mitchell", email: "sarah.m@grandhorizon.com", phone: "(305) 555-0142", department: "Front Desk", role: "Shift Manager", property: "Grand Horizon Hotel", status: "active" },
-  { name: "James Rodriguez", email: "james.r@grandhorizon.com", phone: "(305) 555-0198", department: "Operations", role: "Operations Lead", property: "Grand Horizon Hotel", status: "active" },
-  { name: "Emily Chen", email: "emily.c@skylinesuites.com", phone: "(512) 555-0273", department: "Finance", role: "Accountant", property: "Skyline Suites", status: "active" },
-  { name: "Michael Davis", email: "michael.d@amiras.com", phone: "(720) 555-0361", department: "Maintenance", role: "Maintenance Supervisor", property: "The Amiras Residence", status: "active" },
-  { name: "Lisa Park", email: "lisa.p@grandhorizon.com", phone: "(305) 555-0415", department: "Marketing", role: "Marketing Coordinator", property: "Grand Horizon Hotel", status: "active" },
-  { name: "David Kim", email: "david.k@skylinesuites.com", phone: "(512) 555-0527", department: "Front Desk", role: "Night Auditor", property: "Skyline Suites", status: "on_leave" },
-  { name: "Rachel Green", email: "rachel.g@amiras.com", phone: "(720) 555-0643", department: "Sales", role: "Sales Executive", property: "The Amiras Residence", status: "active" },
-  { name: "Tom Wilson", email: "tom.w@grandhorizon.com", phone: "(305) 555-0756", department: "Laundry", role: "Laundry Supervisor", property: "Grand Horizon Hotel", status: "active" },
+  { name: "Sarah Mitchell", email: "sarah.m@grandhorizon.com", phone: "(305) 555-0142", department: "Front Desk", role: "Shift Manager", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" },
+  { name: "James Rodriguez", email: "james.r@grandhorizon.com", phone: "(305) 555-0198", department: "Operations", role: "Operations Lead", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80" },
+  { name: "Emily Chen", email: "emily.c@skylinesuites.com", phone: "(512) 555-0273", department: "Finance", role: "Accountant", property: "Skyline Suites", status: "active", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80" },
+  { name: "Michael Davis", email: "michael.d@amiras.com", phone: "(720) 555-0361", department: "Maintenance", role: "Maintenance Supervisor", property: "The Amiras Residence", status: "active", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80" },
+  { name: "Lisa Park", email: "lisa.p@grandhorizon.com", phone: "(305) 555-0415", department: "Marketing", role: "Marketing Coordinator", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&q=80" },
+  { name: "David Kim", email: "david.k@skylinesuites.com", phone: "(512) 555-0527", department: "Front Desk", role: "Night Auditor", property: "Skyline Suites", status: "on_leave", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&q=80" },
+  { name: "Rachel Green", email: "rachel.g@amiras.com", phone: "(720) 555-0643", department: "Sales", role: "Sales Executive", property: "The Amiras Residence", status: "active", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&q=80" },
+  { name: "Tom Wilson", email: "tom.w@grandhorizon.com", phone: "(305) 555-0756", department: "Laundry", role: "Laundry Supervisor", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80" },
 ];
 
 export default function EmployeesPage() {
@@ -21,7 +22,7 @@ export default function EmployeesPage() {
             {employees.length} employees across all properties.
           </p>
         </div>
-        <button className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90 transition-colors">
+        <button className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-accent/90 transition-colors">
           Add Employee
         </button>
       </div>
@@ -33,35 +34,25 @@ export default function EmployeesPage() {
           <input
             type="text"
             placeholder="Search employees..."
-            className="w-full rounded-md border border-border bg-white py-2 pl-9 pr-4 text-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
+            className="w-full rounded-md border border-border bg-white py-2 pl-9 pr-4 text-sm shadow-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
           />
         </div>
-        <button className="flex items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm text-muted hover:text-foreground transition-colors">
+        <button className="flex items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm shadow-sm text-muted hover:text-foreground transition-colors">
           <Filter className="h-4 w-4" strokeWidth={1.5} />
           Filter
         </button>
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-lg border border-border bg-white">
+      <div className="card overflow-hidden">
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-accent-light/50">
-              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
-                Employee
-              </th>
-              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
-                Department
-              </th>
-              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
-                Role
-              </th>
-              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
-                Property
-              </th>
-              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
-                Status
-              </th>
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">Employee</th>
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">Department</th>
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">Role</th>
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">Property</th>
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">Status</th>
               <th className="px-5 py-3"></th>
             </tr>
           </thead>
@@ -70,17 +61,21 @@ export default function EmployeesPage() {
               <tr key={emp.email} className="hover:bg-accent-light/30 transition-colors">
                 <td className="px-5 py-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-light text-xs font-semibold text-accent">
-                      {emp.name.split(" ").map((n) => n[0]).join("")}
+                    <div className="relative h-8 w-8 overflow-hidden rounded-full">
+                      <Image
+                        src={emp.img}
+                        alt={emp.name}
+                        fill
+                        className="object-cover"
+                        sizes="32px"
+                      />
                     </div>
                     <div>
                       <p className="text-sm font-medium">{emp.name}</p>
-                      <div className="flex items-center gap-3 text-xs text-muted">
-                        <span className="flex items-center gap-1">
-                          <Mail className="h-3 w-3" />
-                          {emp.email}
-                        </span>
-                      </div>
+                      <p className="flex items-center gap-1 text-xs text-muted">
+                        <Mail className="h-3 w-3" />
+                        {emp.email}
+                      </p>
                     </div>
                   </div>
                 </td>
