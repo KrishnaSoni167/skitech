@@ -3,7 +3,7 @@ import { MapPin, BedDouble, UtensilsCrossed, MoreHorizontal, Users } from "lucid
 
 const properties = [
   {
-    name: "Grand Horizon Hotel",
+    name: "Grand Horizon property",
     address: "123 Marina Drive, Miami, FL 33101",
     type: "Franchise",
     rooms: 142,

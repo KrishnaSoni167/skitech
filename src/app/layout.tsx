@@ -10,7 +10,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   title: "Skitec — Hospitality Operations Platform",
   description:
-    "Centralize operations, finance, workforce, SOPs, and reporting for hotels and properties.",
+    "Centralize operations, finance, workforce, SOPs, and reporting for propertys and properties.",
 };
 
 export default function RootLayout({

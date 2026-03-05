@@ -64,7 +64,7 @@ const revenue = [
 
 const properties = [
   {
-    name: "Grand Horizon Hotel",
+    name: "Grand Horizon property",
     img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=200&fit=crop&q=80",
     occupancy: 82,
     rooms: 142,

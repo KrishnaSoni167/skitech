@@ -2,14 +2,14 @@ import Image from "next/image";
 import { Search, Filter, MoreHorizontal, Mail } from "lucide-react";
 
 const employees = [
-  { name: "Sarah Mitchell", email: "sarah.m@grandhorizon.com", phone: "(305) 555-0142", department: "Front Desk", role: "Shift Manager", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" },
-  { name: "James Rodriguez", email: "james.r@grandhorizon.com", phone: "(305) 555-0198", department: "Operations", role: "Operations Lead", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80" },
+  { name: "Sarah Mitchell", email: "sarah.m@grandhorizon.com", phone: "(305) 555-0142", department: "Front Desk", role: "Shift Manager", property: "Grand Horizon property", status: "active", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" },
+  { name: "James Rodriguez", email: "james.r@grandhorizon.com", phone: "(305) 555-0198", department: "Operations", role: "Operations Lead", property: "Grand Horizon property", status: "active", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80" },
   { name: "Emily Chen", email: "emily.c@skylinesuites.com", phone: "(512) 555-0273", department: "Finance", role: "Accountant", property: "Skyline Suites", status: "active", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80" },
   { name: "Michael Davis", email: "michael.d@amiras.com", phone: "(720) 555-0361", department: "Maintenance", role: "Maintenance Supervisor", property: "The Amiras Residence", status: "active", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80" },
-  { name: "Lisa Park", email: "lisa.p@grandhorizon.com", phone: "(305) 555-0415", department: "Marketing", role: "Marketing Coordinator", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&q=80" },
+  { name: "Lisa Park", email: "lisa.p@grandhorizon.com", phone: "(305) 555-0415", department: "Marketing", role: "Marketing Coordinator", property: "Grand Horizon property", status: "active", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&q=80" },
   { name: "David Kim", email: "david.k@skylinesuites.com", phone: "(512) 555-0527", department: "Front Desk", role: "Night Auditor", property: "Skyline Suites", status: "on_leave", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&q=80" },
   { name: "Rachel Green", email: "rachel.g@amiras.com", phone: "(720) 555-0643", department: "Sales", role: "Sales Executive", property: "The Amiras Residence", status: "active", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&q=80" },
-  { name: "Tom Wilson", email: "tom.w@grandhorizon.com", phone: "(305) 555-0756", department: "Laundry", role: "Laundry Supervisor", property: "Grand Horizon Hotel", status: "active", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80" },
+  { name: "Tom Wilson", email: "tom.w@grandhorizon.com", phone: "(305) 555-0756", department: "Laundry", role: "Laundry Supervisor", property: "Grand Horizon property", status: "active", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80" },
 ];
 
 export default function EmployeesPage() {

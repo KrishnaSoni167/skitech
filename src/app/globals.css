@@ -1,41 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #1e3a5f;
-  --accent-light: #f0f4f8;
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
-  --section-shadow: 0 -1px 0 rgba(0, 0, 0, 0.03);
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-light: var(--accent-light);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-danger: var(--danger);
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-muted: #6B6B6B;
+  --color-border: #EAEAEA;
+  --color-accent: #FF6A00;
+  --color-accent-light: #FFF3E6;
+  --color-teal: #39C8B5;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --animate-shimmer: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  @apply bg-background text-foreground font-sans;
 }
 
-/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -43,19 +33,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
+  @apply bg-border rounded-sm;
 }
 
-/* Card depth */
 .card {
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  box-shadow: var(--card-shadow);
-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
-}
-.card:hover {
-  box-shadow: var(--card-shadow-hover);
-  border-color: color-mix(in srgb, var(--accent) 20%, var(--border));
+  @apply bg-background border border-border rounded-2xl transition-all duration-200
+    shadow-[0_2px_8px_rgba(0,0,0,0.04)]
+    hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)];
 }
