@@ -23,7 +23,7 @@ export function Navbar() {
     WebkitBackdropFilter: "blur(20px)",
     borderRadius: "999px",
     boxShadow:
-      "0 0 0 1.5px rgba(249,115,22,0.20), 0 0 28px 4px rgba(249,115,22,0.09), 0 4px 24px 0 rgba(0,0,0,0.06)",
+      "0 0 0 1.5px rgba(59,130,246,0.20), 0 0 28px 4px rgba(59,130,246,0.09), 0 4px 24px 0 rgba(0,0,0,0.06)",
   };
 
   const gradientRingStyle = {
@@ -32,7 +32,7 @@ export function Navbar() {
     borderRadius: "999px",
     padding: "1.5px",
     background:
-      "linear-gradient(120deg, rgba(251,100,20,0.55) 0%, rgba(255,180,80,0.22) 50%, rgba(251,100,20,0.50) 100%)",
+      "linear-gradient(120deg, rgba(59,130,246,0.55) 0%, rgba(96,165,250,0.22) 50%, rgba(59,130,246,0.50) 100%)",
     WebkitMask:
       "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
     WebkitMaskComposite: "xor" as const,
@@ -46,7 +46,7 @@ export function Navbar() {
     inset: -6,
     borderRadius: "999px",
     background:
-      "linear-gradient(120deg, rgba(251,100,20,0.07) 0%, rgba(255,180,80,0.03) 50%, rgba(251,100,20,0.07) 100%)",
+      "linear-gradient(120deg, rgba(59,130,246,0.07) 0%, rgba(96,165,250,0.03) 50%, rgba(59,130,246,0.07) 100%)",
     pointerEvents: "none" as const,
     zIndex: 0,
     filter: "blur(6px)",
@@ -57,7 +57,7 @@ export function Navbar() {
     height: 20,
     flexShrink: 0,
     background:
-      "linear-gradient(180deg, transparent, rgba(251,146,60,0.40), transparent)",
+      "linear-gradient(180deg, transparent, rgba(59,130,246,0.40), transparent)",
   };
 
   return (
@@ -99,9 +99,9 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="group relative rounded-full px-3 py-1.5 text-[12.5px] font-medium text-neutral-500 transition-colors duration-200 hover:text-orange-500"
+                  className="group relative rounded-full px-3 py-1.5 text-[12.5px] font-medium text-neutral-500 transition-colors duration-200 hover:text-blue-500"
                 >
-                  <span className="absolute inset-0 rounded-full bg-orange-50 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                  <span className="absolute inset-0 rounded-full bg-blue-50 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                   <span className="relative">{item.label}</span>
                 </Link>
               ))}
@@ -114,11 +114,11 @@ export function Navbar() {
             <button
               onClick={() => router.push('/login')}
               aria-label="Profile"
-              className="group flex shrink-0 items-center justify-center w-9 h-9 rounded-full bg-orange-50 border border-orange-100 transition-all duration-200 hover:bg-orange-100 hover:border-orange-300 hover:shadow-md hover:shadow-orange-100"
+              className="group flex shrink-0 items-center justify-center w-9 h-9 rounded-full bg-blue-50 border border-blue-100 transition-all duration-200 hover:bg-blue-100 hover:border-blue-300 hover:shadow-md hover:shadow-blue-100"
             >
               <User
                 size={16}
-                className="text-orange-400 transition-colors duration-200 group-hover:text-orange-500"
+                className="text-blue-400 transition-colors duration-200 group-hover:text-blue-500"
               />
             </button>
 

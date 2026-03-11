@@ -7,14 +7,14 @@ export function DashboardPreview() {
   return (
     <section className="relative pb-0 pt-8 overflow-hidden">
 
-      {/* Full background gradient — teal left, orange right */}
+      {/* Full background gradient — teal left, blue right */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           zIndex: 0,
           background:
-            "radial-gradient(ellipse at 0% 80%, rgba(20,184,166,0.28) 0%, transparent 55%), radial-gradient(ellipse at 100% 80%, rgba(249,115,22,0.22) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(251,146,60,0.10) 0%, transparent 60%)",
+            "radial-gradient(ellipse at 0% 80%, rgba(20,184,166,0.28) 0%, transparent 55%), radial-gradient(ellipse at 100% 80%, rgba(59,130,246,0.22) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(96,165,250,0.10) 0%, transparent 60%)",
           pointerEvents: "none",
         }}
       />
@@ -50,7 +50,7 @@ export function DashboardPreview() {
               borderRadius: 28,
               padding: "2px",
               background:
-                "linear-gradient(135deg, rgba(20,184,166,0.45) 0%, rgba(255,255,255,0.15) 40%, rgba(249,115,22,0.45) 100%)",
+                "linear-gradient(135deg, rgba(20,184,166,0.45) 0%, rgba(255,255,255,0.15) 40%, rgba(59,130,246,0.45) 100%)",
               WebkitMask:
                 "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
               WebkitMaskComposite: "xor",
@@ -69,7 +69,7 @@ export function DashboardPreview() {
               height: 40,
               zIndex: -1,
               background:
-                "linear-gradient(90deg, rgba(20,184,166,0.20), rgba(249,115,22,0.18), rgba(20,184,166,0.20))",
+                "linear-gradient(90deg, rgba(20,184,166,0.20), rgba(59,130,246,0.18), rgba(20,184,166,0.20))",
               filter: "blur(18px)",
               borderRadius: "999px",
               pointerEvents: "none",
